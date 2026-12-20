@@ -82,3 +82,26 @@ p, li {
     opacity: 0.6;
     cursor: default;
 }
+
+.infoIcon {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    color: #527ba5;
+    background: none;
+    border: none;
+    cursor: help;
+    padding: 0 5px;
+}
+
+.tippy-box[data-theme~="genetics"] {
+    background-color: #263c52;
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.tippy-box[data-theme~="genetics"][data-placement^="top"]
+> .tippy-arrow::before {
+    border-top-color: #263c52;
+}

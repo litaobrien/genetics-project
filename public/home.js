@@ -21,7 +21,30 @@ async function searchGenetics() {
 
         const parser = new DOMParser();
         const xml = parser.parseFromString(data, "text/xml");
-        const results = xml.querySelectorAll("result");
+        
+        const results = Array.from(xml.querySelectorAll("result"));
+
+        results.sort((a, b) => {
+            const getRank = (result) => {
+                const url = result.querySelector("url").textContent.trim();
+                const name = url.split("/").filter(Boolean).pop()
+                    .replaceAll("-", " ").toLowerCase();
+
+                const searchTerm = term.toLowerCase();
+
+                if (name === searchTerm) {
+                    return 0;
+                }
+
+                if (name.includes(searchTerm)) {
+                    return 1;
+                }
+
+                return 2;
+            };
+
+            return getRank(a) - getRank(b);
+        });
 
         let count = 0;
 
@@ -69,6 +92,9 @@ async function searchGenetics() {
 
         if (count === 0) {
             searchResults.textContent = "No results found.";
+        } else {
+            const instance = new Mark(searchResults);
+            instance.mark(term);
         }
 
     } catch (error) {

@@ -117,6 +117,14 @@ async function loadGene() {
     }
 }
 
+tippy(".infoIcon", {
+    placement: "top",
+    arrow: true,
+    animation: "fade",
+    maxWidth: 300,
+    theme: "genetics"
+});
+
 async function saveGene(name, slug) {
     const button = document.getElementById("saveGeneButton");
 

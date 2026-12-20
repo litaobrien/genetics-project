@@ -94,3 +94,8 @@ h2 {
     color: #666666;
     margin: 8px 0 0;
 }
+
+mark {
+    background-color: #fff0a3;
+    color: inherit;
+}

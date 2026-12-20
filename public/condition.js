@@ -27,6 +27,19 @@ async function isItemSaved(type, slug) {
     );
 }
 
+const inheritanceDefinitions = {
+    "Autosomal recessive": "Two altered copies of a gene are typically required to cause the condition.",
+    "Autosomal dominant": "One altered copy of a gene is sufficient to cause the condition.",
+    "Pattern unknown": "The way this condition is inherited has not been established.",
+    "Not inherited": "The condition is not passed from parents to their children.",
+    "X-linked recessive": "The condition is associated with a recessive gene alteration on the X chromosome.",
+    "X-linked dominant": "The condition is caused by an alteration in one copy of a gene on the X chromosome.",
+    "X-linked": "The condition is associated with a gene on the X chromosome.",
+    "Mitochondrial": "The condition is associated with mitochondrial DNA and is typically inherited from the mother.",
+    "Autosomal codominant": "Both versions of a gene are expressed and contribute to the resulting trait.",
+    "Y-linked": "The condition is associated with a gene on the Y chromosome."
+};
+
 async function loadCondition() {
     const params = new URLSearchParams(window.location.search);
     const id = params.get("id");
@@ -76,6 +89,33 @@ async function loadCondition() {
         patterns.forEach(item => {
             const paragraph = document.createElement("p");
             paragraph.textContent = item["inheritance-pattern"].memo;
+
+            const pattern = paragraph.textContent.split("+")[0].trim();
+            const matchingPattern = Object.keys(inheritanceDefinitions)
+                .find(key => key.toLowerCase() === pattern.toLowerCase());
+
+            const definition = inheritanceDefinitions[matchingPattern];
+
+            if (definition) {
+                const infoButton = document.createElement("button");
+
+                infoButton.type = "button";
+                infoButton.className = "infoIcon";
+                infoButton.textContent = "ⓘ";
+                infoButton.setAttribute("aria-label", "About " + pattern);
+
+                paragraph.appendChild(infoButton);
+
+                tippy(infoButton, {
+                    content: definition,
+                    placement: "top",
+                    arrow: true,
+                    animation: "fade",
+                    maxWidth: 300,
+                    theme: "genetics"
+                });
+            }
+
             document.getElementById("inheritance").appendChild(paragraph);
         });
 
@@ -121,6 +161,14 @@ async function loadCondition() {
     }
 }
 
+tippy(".infoIcon", {
+    placement: "top",
+    arrow: true,
+    animation: "fade",
+    maxWidth: 300,
+    theme: "genetics"
+});
+
 async function saveCondition(name, slug) {
     const button = document.getElementById("saveConditionButton");
 
@@ -154,3 +202,4 @@ async function saveCondition(name, slug) {
 }
 
 loadCondition();
+

@@ -4,6 +4,8 @@
     <head>
         <title>Gene Information</title>
         <link rel="stylesheet" href="gene.css">
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/tippy.js@6.3.7/dist/tippy-bundle.umd.min.js"></script>
         <script src="gene.js" defer></script>
     </head>
 
@@ -23,17 +25,29 @@
             </button>
 
             <section>
-                <h2>Gene Function</h2>
+                <h2>Gene Function
+                    <button type="button" class="infoIcon"
+                        data-tippy-content="The biological role or activity of the gene."
+                        aria-label="About gene function">ⓘ</button>
+                </h2>
                 <div id="geneFunction"></div>
             </section>
 
             <section>
-                <h2>Related Genetic Conditions</h2>
+                <h2>Related Genetic Conditions
+                    <button type="button" class="infoIcon"
+                        data-tippy-content="Genetic conditions that are associated with this gene."
+                        aria-label="About related genetic conditions">ⓘ</button>
+                </h2>
                 <ul id="relatedConditions"></ul>
             </section>
 
             <section>
-                <h2>Alternative Names</h2>
+                <h2>Alternative Names
+                    <button type="button" class="infoIcon"
+                        data-tippy-content="Other names or synonyms for this gene."
+                        aria-label="About alternative names">ⓘ</button>
+                </h2>
                 <ul id="alternativeNames"></ul>
             </section>
 

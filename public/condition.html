@@ -4,6 +4,8 @@
     <head>
         <title>Genetic Condition Information</title>
         <link rel="stylesheet" href="condition.css">
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/tippy.js@6.3.7/dist/tippy-bundle.umd.min.js"></script>
         <script src="condition.js" defer></script>
     </head>
 
@@ -27,17 +29,29 @@
             </section>
 
             <section>
-                <h2>Inheritance Pattern</h2>
+                <h2>Inheritance Pattern
+                    <button type="button" class="infoIcon"
+                        data-tippy-content="How a genetic condition is passed from one generation to another."
+                        aria-label="About inheritance patterns">ⓘ</button>
+                </h2>
                 <div id="inheritance"></div>
             </section>
 
             <section>
-                <h2>Related Genes</h2>
+                <h2>Related Genes
+                    <button type="button" class="infoIcon"
+                        data-tippy-content="Genes that are associated with this genetic condition."
+                        aria-label="About related genes">ⓘ</button>
+                </h2>
                 <ul id="relatedGenes"></ul>
             </section>
 
             <section>
-                <h2>Alternative Names</h2>
+                <h2>Alternative Names
+                    <button type="button" class="infoIcon"
+                        data-tippy-content="Other names or synonyms for this genetic condition."
+                        aria-label="About alternative names">ⓘ</button>
+                </h2>
                 <ul id="alternativeNames"></ul>
             </section>
 
