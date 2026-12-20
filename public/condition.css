@@ -1,0 +1,57 @@
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background-color: white;
+}
+
+.navBar {
+    display: flex;
+    background-color: #263c52;
+}
+
+.navBar a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 25px;
+    font-size: 18px;
+}
+
+.navBar a:hover {
+    background-color: #d3e2f3;
+    color: black;
+}
+
+.conditionContent {
+    width: 75%;
+    max-width: 1000px;
+    margin: 50px auto;
+}
+
+h1 {
+    font-size: 40px;
+    color: #263c52;
+}
+
+h2 {
+    font-size: 24px;
+    color: #263c52;
+    border-bottom: 1px solid #cccccc;
+    padding-bottom: 10px;
+}
+
+section {
+    margin-bottom: 35px;
+}
+
+p, li {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.conditionContent a {
+    color: #263c52;
+}
+
+.conditionContent a:hover {
+    color: #527ba5;
+}

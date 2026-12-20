@@ -45,6 +45,54 @@ app.get('/api/search', async (req, res) => {
     }
 });
 
+app.get('/api/condition/:id', async (req, res) => {
+    try {
+        const id = req.params.id;
+
+        const response = await fetch(
+            `https://medlineplus.gov/download/genetics/condition/${encodeURIComponent(id)}.json`
+        );
+
+        if (!response.ok) {
+            throw new Error('Unable to retrieve condition information.');
+        }
+
+        const data = await response.json();
+
+        res.json(data);
+
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({
+            error: 'Unable to retrieve condition information.'
+        });
+    }
+});
+
+app.get('/api/gene/:id', async (req, res) => {
+    try {
+        const id = req.params.id;
+
+        const response = await fetch(
+            `https://medlineplus.gov/download/genetics/gene/${encodeURIComponent(id)}.json`
+        );
+
+        if (!response.ok) {
+            throw new Error('Unable to retrieve gene information.');
+        }
+
+        const data = await response.json();
+
+        res.json(data);
+
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({
+            error: 'Unable to retrieve gene information.'
+        });
+    }
+});
+
 app.listen(port, () => {
   console.log(`Server is running on port: ${port}`);
 });
