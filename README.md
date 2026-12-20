@@ -16,7 +16,7 @@ Intended for desktop web browsers
 
 # Developer Manual
 
-### Installation
+## Installation
 
 Before installation, make sure `Node.js`, `npm`, and `Git` are installed on computer
 
@@ -41,7 +41,7 @@ SUPABASE_URL=your_url
 SUPABASE_KEY=your_key
 ```
 
-### Running Application
+## Running Application
 
 1. Start the server by running this command in the terminal:
 
@@ -53,7 +53,7 @@ SUPABASE_KEY=your_key
 
 3. Keep server running while using the website
 
-### Testing Application
+## Testing Application
 
 Start server and open website at `http://localhost:3000`
 
@@ -67,7 +67,7 @@ Test these features to make sure the application is working properly:
 7. Refresh page and check that the saved items are still there
 8. Remove a saved item and check that it no longer appears
 
-### API
+## API
 
 The backend uses Express.js to handle requests from the frontend. The endpoints retrieve information from MedlinePlus Genetics and manage saved items in Supabase/
 
@@ -82,7 +82,7 @@ The visitorID is stored in the user's browser using localStorage.
 
 All API endpoints are located in the `index.js` file.
 
-### Bugs
+## Bugs
 
 No major bugs, but some limitations:
 
@@ -91,9 +91,9 @@ No major bugs, but some limitations:
 - Saved items are specific to the browser being used
 - Only intended for prototype testing only, RLS disabled
 
-### Future Development
+## Future Development
 
-- Improvde search feature
+- Improve search feature
 - Add more definitions for genetics and medical terminology
 - Add more sources of genetic information to provide users with additional resources
 
