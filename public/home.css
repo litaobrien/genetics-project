@@ -6,11 +6,11 @@ body {
 
 .homeText {
     text-align: center;
-    margin-top: 15vh;
+    margin-top: 25vh;
 }
 
 h1 {
-    font-size: 48px;
+    font-size: 50px;
     margin-bottom: 20px;
 }
 
@@ -47,4 +47,83 @@ h2 {
 
 .homeSearch button:hover {
     background-color: #d3e2f3;
+}
+
+.navBar {
+    display: flex;
+    background-color: #263c52;
+}
+
+.navBar a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 25px;
+    font-size: 18px;
+}
+
+.navBar a:hover {
+    background-color: #d3e2f3;
+    color: black;
+}
+
+#searchResults {
+    width: 60%;
+    max-width: 800px;
+    margin: 30px auto;
+    text-align: left;
+}
+
+.resultItem {
+    padding: 15px 0;
+    border-bottom: 1px solid #cccccc;
+}
+
+.resultItem a {
+    color: #263c52;
+    font-size: 22px;
+    text-decoration: none;
+    text-transform: capitalize;
+}
+
+.resultItem a:hover {
+    text-decoration: underline;
+}
+
+.resultItem p {
+    font-size: 16px;
+    color: #666666;
+    margin: 8px 0 0;
+}
+
+.ui-autocomplete {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    background-color: white;
+    border: 1px solid #cccccc;
+    max-height: 300px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.ui-menu .ui-menu-item-wrapper {
+    padding: 10px 15px;
+}
+
+.ui-menu .ui-state-active {
+    background-color: #d3e2f3;
+    color: #263c52;
+    border: 1px solid transparent;
+}
+
+.suggestionItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.suggestionType {
+    color: #666666;
+    font-size: 14px;
+    white-space: nowrap;
 }

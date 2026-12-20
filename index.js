@@ -19,6 +19,32 @@ app.get('/', (req, res) => {
   res.sendFile('public/home.html', { root: __dirname });
 });
 
+app.get('/api/search', async (req, res) => {
+    try {
+        const term = req.query.term;
+
+        if (!term) {
+            return res.status(400).json({ error: 'Please enter a search term.' });
+        }
+
+        const response = await fetch(
+            `https://wsearch.nlm.nih.gov/ws/query?db=ghr&term=${encodeURIComponent(term)}`
+        );
+
+        if (!response.ok) {
+            throw new Error('Unable to retrieve search results.');
+        }
+
+        const data = await response.text();
+
+        res.type('xml').send(data);
+
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ error: 'Unable to retrieve search results.' });
+    }
+});
+
 app.listen(port, () => {
   console.log(`Server is running on port: ${port}`);
 });

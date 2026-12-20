@@ -1,0 +1,45 @@
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background-color: white;
+}
+
+.navbar {
+    display: flex;
+    background-color: #263c52;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 25px;
+    font-size: 18px;
+}
+
+.navbar a:hover {
+    background-color: #d3e2f3;
+    color: black;
+}
+
+.aboutText {
+    width: 70%;
+    max-width: 900px;
+    margin: 50px auto;
+}
+
+h1 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 40px;
+}
+
+h2 {
+    font-size: 24px;
+    color: #263c52;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+}
