@@ -1,0 +1,50 @@
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background-color: white;
+}
+
+.homeText {
+    text-align: center;
+    margin-top: 15vh;
+}
+
+h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 24px;
+    font-weight: normal;
+    margin-bottom: 30px;
+}
+
+.homeSearch {
+    display: flex;
+    margin: 0 auto;
+    width: 60%;
+    max-width: 800px;
+}
+
+.homeSearch input {
+    font-family: inherit;
+    border: 1px solid #cccccc;
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    font-size: 18px;
+}
+
+.homeSearch button {
+    font-family: inherit;
+    border: 1px solid #cccccc;
+    padding: 15px 25px;
+    font-size: 16px;
+    background-color: #eeeeee;
+    cursor: pointer;
+}
+
+.homeSearch button:hover {
+    background-color: #d3e2f3;
+}
