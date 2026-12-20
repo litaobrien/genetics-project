@@ -62,3 +62,23 @@ p, li {
     margin-top: -15px;
     margin-bottom: 35px;
 }
+
+#saveGeneButton {
+    font-family: Georgia, serif;
+    background-color: #263c52;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+
+#saveGeneButton:hover {
+    background-color: #527ba5;
+}
+
+#saveGeneButton:disabled {
+    opacity: 0.6;
+    cursor: default;
+}

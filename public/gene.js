@@ -1,3 +1,31 @@
+function getVisitorID() {
+    let visitorID = localStorage.getItem("visitorID");
+
+    if (!visitorID) {
+        visitorID = crypto.randomUUID();
+        localStorage.setItem("visitorID", visitorID);
+    }
+
+    return visitorID;
+}
+
+async function isItemSaved(type, slug) {
+    const visitorID = getVisitorID();
+
+    const response = await fetch(
+        `/api/saved?visitorID=${encodeURIComponent(visitorID)}`
+    );
+
+    if (!response.ok) {
+        throw new Error("Unable to check saved items.");
+    }
+
+    const data = await response.json();
+
+    return data.some(item =>
+        item.type === type && item.slug === slug
+    );
+}
 
 async function loadGene() {
     const params = new URLSearchParams(window.location.search);
@@ -22,6 +50,20 @@ async function loadGene() {
             data.name;
 
         document.title = data["gene-symbol"] + " | Genetics Explorer";
+
+        // Save button
+        const saveButton = document.getElementById("saveGeneButton");
+
+        if (await isItemSaved("gene", id)) {
+            saveButton.textContent = "Gene Saved";
+            saveButton.disabled = true;
+        } else {
+            saveButton.disabled = false;
+
+            saveButton.onclick = function () {
+                saveGene(data["gene-symbol"], id);
+            };
+        }
 
         // Gene function
         const texts = data["text-list"] || [];
@@ -72,6 +114,38 @@ async function loadGene() {
 
         document.getElementById("geneSymbol").textContent =
             "Unable to retrieve gene information.";
+    }
+}
+
+async function saveGene(name, slug) {
+    const button = document.getElementById("saveGeneButton");
+
+    button.disabled = true;
+
+    try {
+        const response = await fetch("/api/saved", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: name,
+                type: "gene",
+                slug: slug,
+                visitorID: getVisitorID()
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to save gene.");
+        }
+
+        button.textContent = "Gene Saved";
+
+    } catch (error) {
+        console.log(error);
+        alert("Unable to save gene.");
+        button.disabled = false;
     }
 }
 

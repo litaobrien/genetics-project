@@ -93,6 +93,121 @@ app.get('/api/gene/:id', async (req, res) => {
     }
 });
 
+app.post('/api/saved', async (req, res) => {
+    try {
+        const { name, type, slug, visitorID } = req.body;
+
+        if (!name || !type || !slug || !visitorID) {
+            return res.status(400).json({
+                error: 'Missing required information.'
+            });
+        }
+
+        const { data: existingItem, error: checkError } = await supabase
+            .from('savedItems')
+            .select('id')
+            .eq('visitorID', visitorID)
+            .eq('type', type)
+            .eq('slug', slug)
+            .limit(1);
+
+        if (checkError) {
+            throw checkError;
+        }
+
+        if (existingItem.length > 0) {
+            return res.status(200).json({
+                message: 'Item already saved.'
+            });
+        }
+
+        const { data, error } = await supabase
+            .from('savedItems')
+            .insert({
+                name: name,
+                type: type,
+                slug: slug,
+                visitorID: visitorID
+            })
+            .select();
+
+        if (error) {
+            throw error;
+        }
+
+        res.status(201).json(data);
+
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({
+            error: 'Unable to save item.'
+        });
+    }
+});
+
+app.get('/api/saved', async (req, res) => {
+    try {
+        const visitorID = req.query.visitorID;
+
+        if (!visitorID) {
+            return res.status(400).json({
+                error: 'Missing visitor ID.'
+            });
+        }
+
+        const { data, error } = await supabase
+            .from('savedItems')
+            .select('*')
+            .eq('visitorID', visitorID)
+            .order('created_at', { ascending: false });
+
+        if (error) {
+            throw error;
+        }
+
+        res.json(data);
+
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({
+            error: 'Unable to retrieve saved items.'
+        });
+    }
+});
+
+app.delete('/api/saved/:id', async (req, res) => {
+    try {
+        const id = req.params.id;
+        const visitorID = req.query.visitorID;
+
+        if (!visitorID) {
+            return res.status(400).json({
+                error: 'Missing visitor ID.'
+            });
+        }
+
+        const { error } = await supabase
+            .from('savedItems')
+            .delete()
+            .eq('id', id)
+            .eq('visitorID', visitorID);
+
+        if (error) {
+            throw error;
+        }
+
+        res.json({
+            message: 'Item removed successfully.'
+        });
+
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({
+            error: 'Unable to remove item.'
+        });
+    }
+});
+
 app.listen(port, () => {
   console.log(`Server is running on port: ${port}`);
 });

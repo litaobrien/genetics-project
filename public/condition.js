@@ -1,3 +1,32 @@
+function getVisitorID() {
+    let visitorID = localStorage.getItem("visitorID");
+
+    if (!visitorID) {
+        visitorID = crypto.randomUUID();
+        localStorage.setItem("visitorID", visitorID);
+    }
+
+    return visitorID;
+}
+
+async function isItemSaved(type, slug) {
+    const visitorID = getVisitorID();
+
+    const response = await fetch(
+        `/api/saved?visitorID=${encodeURIComponent(visitorID)}`
+    );
+
+    if (!response.ok) {
+        throw new Error("Unable to check saved items.");
+    }
+
+    const data = await response.json();
+
+    return data.some(item =>
+        item.type === type && item.slug === slug
+    );
+}
+
 async function loadCondition() {
     const params = new URLSearchParams(window.location.search);
     const id = params.get("id");
@@ -16,6 +45,20 @@ async function loadCondition() {
         // Condition name
         document.getElementById("conditionName").textContent = data.name;
         document.title = data.name + " | Genetics Explorer";
+
+       // Save button
+       const saveButton = document.getElementById("saveConditionButton");
+
+        if (await isItemSaved("condition", id)) {
+            saveButton.textContent = "Condition Saved";
+            saveButton.disabled = true;
+        } else {
+            saveButton.disabled = false;
+
+            saveButton.onclick = function () {
+                saveCondition(data.name, id);
+            };
+        }
 
         // Description
         const texts = data["text-list"] || [];
@@ -75,6 +118,38 @@ async function loadCondition() {
 
         document.getElementById("conditionName").textContent =
             "Unable to retrieve condition information.";
+    }
+}
+
+async function saveCondition(name, slug) {
+    const button = document.getElementById("saveConditionButton");
+
+    button.disabled = true;
+
+    try {
+        const response = await fetch("/api/saved", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: name,
+                type: "condition",
+                slug: slug,
+                visitorID: getVisitorID()
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to save condition.");
+        }
+
+        button.textContent = "Condition Saved";
+
+    } catch (error) {
+        console.log(error);
+        alert("Unable to save condition.");
+        button.disabled = false;
     }
 }
 

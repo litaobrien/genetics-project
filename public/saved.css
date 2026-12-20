@@ -1,0 +1,78 @@
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background-color: white;
+}
+
+.navBar {
+    display: flex;
+    background-color: #263c52;
+}
+
+.navBar a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 25px;
+    font-size: 18px;
+}
+
+.navBar a:hover {
+    background-color: #d3e2f3;
+    color: black;
+}
+
+.savedContent {
+    width: 75%;
+    max-width: 1000px;
+    margin: 50px auto;
+}
+
+h1 {
+    font-size: 40px;
+    color: #263c52;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+#savedItems {
+    margin-top: 30px;
+}
+
+.savedItem {
+    padding: 15px 0;
+    border-bottom: 1px solid #cccccc;
+}
+
+.savedItem a {
+    color: #263c52;
+    font-size: 22px;
+    text-decoration: none;
+}
+
+.savedItem a:hover {
+    text-decoration: underline;
+}
+
+.savedItem p {
+    font-size: 16px;
+    color: #666666;
+    margin: 8px 0 0;
+}
+
+.removeButton {
+    font-family: Georgia, serif;
+    background-color: #263c52;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.removeButton:hover {
+    background-color: #527ba5;
+}
