@@ -14,9 +14,7 @@ Intended for desktop web browsers
 - Safari
 - ...And more!
 
-----------------------
-
-## Developer Manual
+# Developer Manual
 
 ### Installation
 
